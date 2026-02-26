@@ -1,0 +1,24 @@
+<div class="banner" style="background-image: linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)), url(https://offloadmedia.feverup.com/secretmiami.com/wp-content/uploads/2025/02/03001701/shutterstock_1284521104-2-1024x683.jpg);">
+  <div class="container">
+    <h1>Save any kind of movies!</h1>
+  </div>
+</div>
+<br>
+
+
+<div class="container">
+
+  <div class="cards">
+
+    <% @lists.each do |list| %>
+      <div class="card-category" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url(https://raw.githubusercontent.com/lewagon/fullstack-images/master/uikit/breakfast.jpg)">
+      <%= link_to list.name, list_path(list) %>
+      </div>
+    <% end %>
+
+</div>
+
+<br>
+<a class="btn btn-gradient" href="lists/new">Create a new movie list</a>
+<br>
+</div>

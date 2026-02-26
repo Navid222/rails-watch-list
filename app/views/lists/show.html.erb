@@ -1,0 +1,51 @@
+<div class="container">
+  <div class="card-category" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url(https://raw.githubusercontent.com/lewagon/fullstack-images/master/uikit/breakfast.jpg)">
+   <h1><%= @list.name %></h1>
+</div>
+
+
+<h2>Movies in this list</h2>
+
+<ul>
+  <% @list.bookmarks.includes(:movie).each do |bookmark| %>
+    <li>
+      <%= bookmark.movie.title %>
+      <% if bookmark.comment.present? %>
+        - <%= bookmark.comment %>
+      <% end %>
+      <%= link_to "Remove", bookmark_path(bookmark), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+    </li>
+  <% end %>
+</ul>
+
+<h2>Add a movie</h2>
+
+<%= form_with model: [@list, @bookmark] do |f| %>
+  <div>
+    <%= f.label :movie_id, "Movie" %>
+    <br>
+    <%= f.collection_select :movie_id, @movies, :id, :title, prompt: "Select a movie" %>
+  </div>
+<br>
+  <div>
+    <%= f.label :comment %>
+    <br>
+    <%= f.text_area :comment %>
+  </div>
+
+  <div>
+    <%= f.submit "Add bookmark" %>
+  </div>
+
+  <% if @bookmark.errors.any? %>
+    <ul>
+      <% @bookmark.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  <% end %>
+<% end %>
+
+<br>
+<p><%= link_to "Back to all lists", lists_path %></p>
+</div>
